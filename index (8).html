@@ -1,0 +1,377 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0e182b">
+<title>QuantPrep — MScFE Proficiency Study Lab</title>
+<style>
+:root{--bg:#f4f5f8;--panel:#fff;--ink:#172236;--muted:#5b6679;--line:#e1e5ec;--nav:#0e182b;--accent:#087f75;--accent2:#c7f0e3;--red:#bb3b43;--amber:#925d0f;--shadow:0 12px 36px #15213d0d;--radius:18px;font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--bg)}button,input,select{font:inherit}button,a{touch-action:manipulation}button{cursor:pointer}a{color:var(--accent);text-underline-offset:3px}button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #27b8a4;outline-offset:3px}.shell{display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh}.nav{position:sticky;top:0;height:100vh;overflow:auto;background:var(--nav);color:#fff;padding:25px 16px;display:flex;flex-direction:column}.brand{display:flex;align-items:center;gap:12px;margin:2px 8px 28px}.logo{width:39px;height:39px;display:grid;place-items:center;background:#7ce5c6;border-radius:12px;color:#092f2a;font-weight:900;font-size:20px}.brand strong{display:block;font-size:20px;letter-spacing:-.8px}.brand small{color:#9daac0;display:block;font-size:11px;letter-spacing:.5px}.nav-label{text-transform:uppercase;font-size:10px;letter-spacing:1.8px;font-weight:700;color:#8291a9;margin:17px 9px 8px}.nav button{border:0;background:none;color:#c4ccda;width:100%;text-align:left;border-radius:10px;padding:10px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;min-height:43px}.nav button:hover{background:#ffffff0c;color:#fff}.nav button.active{background:#223a45;color:#a6f1db}.nav button .count{font-size:11px;color:#a1b1c1;white-space:nowrap}.nav-foot{margin-top:auto;padding:14px 8px 0;color:#aebad0;font-size:12px}.nav-foot .progress{background:#293a50;margin-top:8px}.main{padding:35px max(30px,4vw) 64px;min-width:0;max-width:1530px;width:100%;margin:auto}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;margin-bottom:28px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--accent);margin-bottom:6px}h1,h2,h3,p{margin-top:0}h1{font-size:clamp(28px,4vw,43px);line-height:1.11;letter-spacing:-1.75px;margin-bottom:10px}h2{font-size:22px;letter-spacing:-.7px;line-height:1.25}h3{font-size:17px;margin-bottom:9px;line-height:1.4;letter-spacing:-.2px}p{margin-bottom:14px}.muted{color:var(--muted)}.small{font-size:13px}.tiny{font-size:11px}.tag{display:inline-block;background:#eaf4f3;color:#136b64;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:700;white-space:nowrap}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:23px;box-shadow:var(--shadow);min-width:0}.hero{display:grid;grid-template-columns:1.6fr 1fr;gap:24px;background:var(--nav);color:white;padding:30px;border-radius:24px;margin-bottom:24px}.hero p{color:#bbc8db;max-width:600px}.hero .eyebrow{color:#73debd}.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}.fact{background:#ffffff0b;border:1px solid #ffffff14;border-radius:13px;padding:15px;display:flex;flex-direction:column;justify-content:center}.fact strong{font-size:26px;letter-spacing:-1px;color:#a2efd8}.fact span{color:#c0ccdf;font-size:12px}.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);background:white;color:var(--ink);border-radius:10px;padding:10px 15px;font-size:14px;font-weight:700;min-height:40px;gap:8px;text-decoration:none}.btn:hover{filter:brightness(.97)}.btn.primary{background:var(--accent);color:white;border-color:var(--accent)}.hero .btn.primary{background:#79e4c5;color:#093c32;border-color:#79e4c5}.hero .btn.secondary{border-color:#4d6078;background:transparent;color:white}.btn:disabled{opacity:.5;cursor:not-allowed}.btn.danger{color:var(--red);border-color:#edc6c8}.btn.small{font-size:12px;min-height:34px;padding:6px 10px}.stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px;margin-bottom:26px}.stat .value{font-size:30px;font-weight:800;letter-spacing:-1px;line-height:1.2;margin:8px 0}.progress{height:8px;border-radius:99px;overflow:hidden;background:#e5e9f0}.progress i{display:block;background:#14a58c;height:100%;border-radius:99px;width:0%;transition:width .25s}.section-head{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:30px 0 13px}.section-head h2{margin:0}.module-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:15px}.module{display:flex;flex-direction:column;cursor:pointer;text-align:left;transition:transform .15s,border-color .15s}.module:hover{transform:translateY(-2px);border-color:#95cfc1}.module .symbol{font-size:27px;font-weight:800;color:var(--accent);background:#e7f5f1;width:48px;height:48px;border-radius:12px;display:grid;place-items:center;margin-bottom:15px}.module h3{margin-bottom:6px}.module p{flex:1;color:var(--muted);font-size:13px}.flex-row{display:flex;align-items:center;justify-content:space-between;gap:10px}.stack{display:flex;flex-wrap:wrap;gap:9px}.two-column{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(235px,1fr);gap:18px;align-items:start}.sticky{position:sticky;top:20px}.lesson-list{display:grid;gap:9px}.lesson-choice{padding:12px;border-radius:10px;border:1px solid var(--line);text-align:left;background:#fff;font-size:13px;color:var(--ink);display:flex;justify-content:space-between;align-items:center;gap:8px}.lesson-choice.active{border-color:#48b9a3;background:#effaf6}.lesson-choice.done::after{content:"✓";color:var(--accent);font-weight:800}.lesson-breadcrumb{color:var(--muted);font-size:13px;margin-bottom:16px}.lesson-content{font-size:16px}.lesson-content p{margin-bottom:15px}.lesson-content h3{margin-top:25px}.formula{padding:14px 17px;background:#ecf6f4;border-left:3px solid #17a58e;border-radius:7px;margin:12px 0 18px;font-family:ui-monospace,Consolas,monospace;overflow:auto;font-size:14px;white-space:pre-wrap;color:#16594f}.worked{background:#f7f9fc;border:1px solid var(--line);border-radius:12px;padding:17px;margin-top:20px}.worked h3{margin-top:0}.worked p:last-child{margin-bottom:0}.callout{padding:14px 17px;border-radius:10px;background:#fff7e7;border:1px solid #f2ddb4;color:#704907;font-size:13px;margin:15px 0}.lesson-nav{display:flex;justify-content:space-between;gap:10px;margin-top:24px;flex-wrap:wrap}.resource{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:13px}.resource:last-child{border:0}.resource b{display:block}.resource span{display:block;color:var(--muted);font-size:12px}.resource-list{margin:0}.option{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 15px;width:100%;border:1px solid var(--line);background:white;color:var(--ink);border-radius:11px;margin-top:9px;min-height:48px}.option:hover{border-color:#54b9aa}.option .letter{width:29px;height:29px;flex:none;display:grid;place-items:center;border:1px solid var(--line);border-radius:7px;font-size:12px;font-weight:700}.option.selected{background:#e5f5f1;border-color:var(--accent)}.option.correct{border-color:#2ba87f;background:#e0f9eb}.option.incorrect{border-color:#d47078;background:#fff0f1}.explanation{margin-top:15px;background:#eef7f4;border-radius:11px;padding:15px}.explanation.bad{background:#fbeeee}.question{font-size:21px;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.quizbar{display:flex;gap:8px;flex-wrap:wrap}.qnum{border:1px solid var(--line);background:white;color:var(--ink);width:39px;height:39px;border-radius:9px;font-weight:700}.qnum.current{border:2px solid var(--accent)}.qnum.answered{background:#d3f3ea;border-color:#97ddca}.qnum.flagged{box-shadow:inset 0 -4px #e9a832}.timer{font-size:24px;letter-spacing:-1px;font-weight:800;font-variant-numeric:tabular-nums;color:#104e49}.timer.urgent{color:var(--red)}.review-item{padding:14px 0;border-bottom:1px solid var(--line)}.review-item:last-child{border:0}.review-item details summary{cursor:pointer;color:var(--accent);font-weight:600;margin-top:8px}.score-table{width:100%;border-collapse:collapse;font-size:14px}.score-table th,.score-table td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}.score-table td:last-child{text-align:right}.code{font-family:ui-monospace,Consolas,monospace;background:#172236;color:#d7e9ec;overflow:auto;padding:14px;border-radius:9px;white-space:pre;font-size:13px;margin:10px 0}.plan-row{display:grid;grid-template-columns:65px 1fr;gap:15px;padding:14px 0;border-bottom:1px solid var(--line)}.plan-row:last-child{border:0}.plan-row strong{color:var(--accent)}.plan-row p{margin:0}.mobile-toggle{display:none}.empty{border:1px dashed var(--line);border-radius:12px;padding:25px;text-align:center;color:var(--muted)}.checkmark{color:var(--accent);font-weight:800}.footer{margin-top:30px;color:var(--muted);font-size:12px;border-top:1px solid var(--line);padding-top:16px}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)}@media(max-width:1080px){.module-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.hero{grid-template-columns:1fr}.facts{grid-template-columns:repeat(4,1fr)}.fact strong{font-size:22px}.main{padding:28px 28px 50px}}@media(max-width:760px){.shell{display:block}.nav{position:fixed;top:0;left:0;width:260px;height:100dvh;z-index:20;transform:translateX(-100%);transition:transform .2s}.nav.open{transform:none;box-shadow:0 0 0 100vmax #0007}.mobile-toggle{display:inline-flex}.main{padding:20px 15px 40px}.top{margin-bottom:20px;align-items:start}.hero{padding:22px}.facts{grid-template-columns:repeat(2,1fr)}.stat-grid{grid-template-columns:1fr;gap:10px}.module-grid{grid-template-columns:1fr}.two-column{grid-template-columns:1fr}.sticky{position:static}.card{padding:18px}.section-head{align-items:start}.question{font-size:18px}}@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<div class="shell">
+<aside class="nav" id="nav" aria-label="Study navigation">
+<div class="brand"><div class="logo">Q</div><div><strong>QuantPrep</strong><small>MSCFE STUDY LAB</small></div></div>
+<div class="nav-label">Workspace</div><div id="mainNav"></div>
+<div class="nav-label">Curriculum</div><div id="moduleNav"></div>
+<div class="nav-foot"><div class="flex-row"><span>Lesson progress</span><b id="navPct">0%</b></div><div class="progress"><i id="navBar"></i></div></div>
+</aside>
+<main class="main" id="main" tabindex="-1"></main>
+</div>
+<script>
+"use strict";
+const L=(name,concept,formula,worked,pitfall)=>({name,concept,formula,worked,pitfall});
+const Q=(prompt,choices,a,why)=>({prompt,choices,a,why});
+const R=(name,url,duration)=>({name,url,duration});
+const modules=[
+{id:"algebra",name:"College Algebra",symbol:"ƒ(x)",desc:"Functions, equations, inequalities, exponents and logarithms.",lessons:[
+L("Expressions, equations & inequalities","Combine like terms; use distributive law; perform the same operation on both sides of an equation. For inequalities, reversing the sign is necessary when multiplying or dividing by a negative number. Check excluded denominators before simplifying rational expressions.","ax+b=c → x=(c−b)/a (a ≠ 0)\na(x+b)=ax+ab","Solve 3(x−2)+4=16: 3x−6+4=16; 3x=18; x=6. Solve −2x<8: divide by −2 and reverse the sign, so x>−4.","Dividing by zero is undefined. Cancelling terms across addition is invalid."),
+L("Functions, graphs & composition","A function maps each allowed input to exactly one output. Domain is the allowed input set; range is the output set. A linear function has constant slope, while quadratics form parabolas. Composition evaluates the inner function first. An inverse reverses a one-to-one function.","f(x)=mx+b; slope=(y₂−y₁)/(x₂−x₁)\n(f∘g)(x)=f(g(x))","Let f(x)=2x+3 and g(x)=x². Then f(g(3))=2(9)+3=21. The inverse of f is f⁻¹(y)=(y−3)/2.","f⁻¹(x) is an inverse function, not 1/f(x). Square roots require a nonnegative radicand over the real numbers."),
+L("Quadratics & polynomials","Roots are inputs making a polynomial zero. Factor where possible, otherwise use the quadratic formula. The discriminant determines whether a real quadratic has two, one, or no real roots. A parabola's vertex occurs at x=−b/(2a).","ax²+bx+c=0 → x=(−b±√(b²−4ac))/(2a)\nΔ=b²−4ac","x²−5x+6=(x−2)(x−3), so roots are 2 and 3. The vertex is at x=2.5, with f(2.5)=−0.25.","For a quadratic, a must not equal zero. The plus/minus gives both possible roots."),
+L("Exponents, logarithms & systems","Exponents represent repeated scaling. Logarithms invert exponentiation. Transform exponential equations using logs. Solve linear systems by elimination or substitution; consistent independent systems have one solution.","aᵐaⁿ=aᵐ⁺ⁿ; logₐ(xy)=logₐx+logₐy\nlogₐ(aˣ)=x; a>0, a≠1, x>0","2ˣ=16 gives x=4. For x+y=7 and x−y=1, add equations: 2x=8, x=4, y=3.","log(x+y) does not equal log x+log y. Log arguments must be positive.")
+],questions:[
+Q("Solve 4x−7=13.",["x=2","x=5","x=−5","x=20"],1,"Add 7 to obtain 4x=20; divide by 4."),
+Q("Solve −3x≤12.",["x≤−4","x≥−4","x≤4","x≥4"],1,"Dividing by a negative reverses the inequality."),
+Q("If f(x)=3x+1 and g(x)=x², what is (f∘g)(2)?",["7","13","49","10"],1,"g(2)=4; f(4)=13."),
+Q("Find the roots of x²−7x+12=0.",["2, 6","−3, −4","3, 4","1, 12"],2,"Factor as (x−3)(x−4)."),
+Q("What is log₂(32)?",["4","5","16","64"],1,"2⁵=32."),
+Q("Solve 2x+y=9 and x−y=3.",["x=3, y=3","x=4, y=1","x=1, y=4","x=6, y=−3"],1,"Add equations: 3x=12; x=4; y=1.")
+],resources:[
+R("Missouri State University — Lecture Series","https://www.youtube.com/playlist?list=PLdLiRaajwSXTQcn7Me-mXHBMz0u-0oAF0","36 × 40 min"),
+R("Geek’s Lesson — Full Course","https://www.youtube.com/watch?v=7DMyZBx5NZ0","12h"),
+R("freeCodeCamp — Full Course","https://www.youtube.com/watch?v=LwCRRUa8yTU","7h")
+]},
+{id:"linear",name:"Linear Algebra",symbol:"Aᵀ",desc:"Vectors, matrices, systems, rank, eigenvalues and orthogonality.",lessons:[
+L("Vectors, norms & dot products","Vectors represent ordered coordinates. Add vectors componentwise and scale each component. The Euclidean norm is length. The dot product measures alignment; nonzero vectors with zero dot product are orthogonal.","u·v=Σuᵢvᵢ\n‖v‖₂=√(Σvᵢ²)\ncos θ=(u·v)/(‖u‖‖v‖)","u=(1,2), v=(3,4): u·v=11; ‖v‖=5. (1,2) and (2,−1) are orthogonal because 2−2=0.","Dot products are scalars; they are not componentwise vectors."),
+L("Matrices & matrix multiplication","An m×n matrix has m rows and n columns. Multiply A(m×n) by B(n×p) to obtain an m×p result. Each element is the row-column dot product. A transpose swaps rows and columns.","(AB)ᵢⱼ=Σₖ AᵢₖBₖⱼ\n(Aᵀ)ᵢⱼ=Aⱼᵢ","For A=[[1,2],[3,4]], v=[2,1]ᵀ, Av=[4,10]ᵀ. Aᵀ=[[1,3],[2,4]].","Generally AB≠BA, and one product may not even be defined."),
+L("Linear systems, rank & inverse","Row elimination transforms Ax=b into an equivalent system. Rank counts independent pivot columns. A square matrix is invertible iff its determinant is nonzero (equivalently full rank). For an invertible A, x=A⁻¹b.","det([[a,b],[c,d]])=ad−bc\nA⁻¹=(1/det A)[[d,−b],[−c,a]]","A=[[2,1],[1,1]] has det=1 and inverse [[1,−1],[−1,2]]. With b=[5,3]ᵀ, x=[2,1]ᵀ.","A zero determinant implies no inverse, not necessarily no solution to Ax=b."),
+L("Eigenvalues, eigenvectors & orthogonality","An eigenvector is a nonzero vector whose direction is preserved up to scaling by a matrix. Eigenvalues solve the characteristic equation. Symmetric real matrices have an orthonormal eigenbasis, useful for covariance and PCA.","Av=λv\ndet(A−λI)=0\nprojection of x on v = ((x·v)/(v·v))v","A=diag(2,5). Eigenvalues are 2 and 5, with eigenvectors (1,0) and (0,1). Project (3,4) onto (1,0): result (3,0).","The zero vector is never an eigenvector. Eigenvalue 0 is allowed.")
+],questions:[
+Q("What is (2,−1)·(3,4)?",["10","2","−2","6"],1,"2×3+(−1)×4=2."),
+Q("What is the Euclidean norm of (6,8)?",["14","7","10","100"],2,"√(36+64)=10."),
+Q("A is 3×2 and B is 2×4. What is the shape of AB?",["2×2","4×3","3×4","Undefined"],2,"The inner dimensions match; keep the outer ones."),
+Q("det([[3,2],[1,4]]) = ?",["10","14","−10","12"],0,"3×4−2×1=10."),
+Q("Which matrix is singular?",["[[1,0],[0,1]]","[[2,0],[0,3]]","[[1,2],[2,4]]","[[0,1],[1,0]]"],2,"The second row is twice the first, so rank is 1."),
+Q("What are the eigenvalues of [[4,1],[0,2]]?",["1, 1","4, 2","6, 8","3, 3"],1,"Triangular matrices have their diagonal entries as eigenvalues.")
+],resources:[
+R("MIT OCW — Gilbert Strang lectures","https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/video_galleries/video-lectures/","34 lectures · 23h"),
+R("freeCodeCamp — Full Course","https://www.youtube.com/watch?v=JnTa9XtvmfI","12h"),
+R("freeCodeCamp — Course + textbook","https://www.freecodecamp.org/news/linear-algebra-full-course/","20h")
+]},
+{id:"prob",name:"Probability",symbol:"P(A)",desc:"Events, conditional probability, Bayes, distributions and expectation.",lessons:[
+L("Events, counting & probability rules","The sample space contains possible outcomes; events are subsets. For equally likely outcomes, probability is favorable outcomes divided by all outcomes. Addition subtracts the overlap; complement is one minus the event probability.","P(Aᶜ)=1−P(A)\nP(A∪B)=P(A)+P(B)−P(A∩B)","For a fair die, A={2,4,6}, B={5,6}. P(A∪B)=(3+2−1)/6=2/3.","Mutually exclusive means intersection is empty; it is not the same as independence."),
+L("Conditional probability & Bayes’ rule","Conditional probability restricts the sample space to an observed event. Independent events satisfy P(A∩B)=P(A)P(B). Bayes reverses a conditional probability by incorporating the base rate and evidence.","P(A|B)=P(A∩B)/P(B)\nP(A|B)=P(B|A)P(A)/P(B)\nP(B)=ΣP(B|Aᵢ)P(Aᵢ)","Suppose P(A)=0.2, P(B|A)=0.8, P(B|Aᶜ)=0.1. P(B)=0.16+0.08=0.24, hence P(A|B)=2/3.","P(A|B) and P(B|A) are usually different. Do not ignore prior probabilities."),
+L("Random variables, expectation & variance","A random variable assigns numerical values to outcomes. A discrete probability mass function sums to one; a continuous density integrates to one. Expected value is probability-weighted average; variance measures spread.","E[X]=Σx·P(X=x) (discrete)\nVar(X)=E[X²]−(E[X])²\nVar(aX+b)=a²Var(X)","X is 0 or 2 with probability 1/2 each. E[X]=1; E[X²]=2; Var(X)=2−1=1.","E[X²] ≠ E[X]² in general. The probability of an exact point for a continuous distribution is zero."),
+L("Common distributions","Bernoulli models one success/failure trial. Binomial counts successes among n independent trials with constant p. Poisson models counts with mean λ under appropriate assumptions. Normal is a continuous distribution described by its mean and variance.","Binomial: P(X=k)=C(n,k)pᵏ(1−p)ⁿ⁻ᵏ\nE[X]=np; Var(X)=np(1−p)\nNormal standardization: z=(x−μ)/σ","For 3 independent fair coin flips, P(exactly 2 heads)=C(3,2)(0.5)³=3/8. Mean number of heads=1.5.","A normal distribution uses standard deviation σ, not variance σ², in standardization.")
+],questions:[
+Q("A fair die is rolled once. P(roll is >4) = ?",["1/6","1/3","1/2","2/3"],1,"Two outcomes (5,6) out of six."),
+Q("P(A)=0.6, P(B)=0.5, P(A∩B)=0.2. Find P(A∪B).",["0.3","0.7","0.9","1.1"],2,"0.6+0.5−0.2=0.9."),
+Q("A and B are independent with P(A)=0.4, P(B)=0.2. P(A∩B)=?",["0.08","0.2","0.6","0.4"],0,"Multiply the probabilities of independent events."),
+Q("P(A)=0.4, P(B|A)=0.5, and P(B)=0.25. P(A|B)=?",["0.2","0.5","0.8","1.25"],2,"Bayes: 0.5×0.4/0.25=0.8."),
+Q("X is 1 with probability 0.3 and 0 otherwise. E[X]=?",["0","0.3","0.7","1"],1,"1×0.3+0×0.7=0.3."),
+Q("X~Binomial(n=10,p=0.2). What is Var(X)?",["2","0.16","1.6","8"],2,"np(1−p)=10×0.2×0.8=1.6.")
+],resources:[
+R("Harvard edX — Introduction to Probability","https://www.edx.org/course/introduction-to-probability","10 weeks"),
+R("Carnegie Mellon OLI — Probability & Statistics","https://oli.cmu.edu/courses/probability-statistics-open-free/","Open course"),
+R("MIT OCW — Probability and Statistics","https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2014/","15 weeks"),
+R("Harvard edX — Data Science Probability","https://www.edx.org/course/data-science-probability","8 weeks"),
+R("edX — Introduction to Probability Part I","https://www.edx.org/course/introduction-probability-science-mitx-6-041x-2","16 weeks"),
+R("edX — Introduction to Probability Part II","https://www.edx.org/course/introduction-to-probability-part-2-inference-processes","16 weeks")
+]},
+{id:"stats",name:"Statistics",symbol:"σ",desc:"Descriptive statistics, sampling, inference, regression and correlation.",lessons:[
+L("Descriptive statistics & dispersion","Mean is arithmetic average; median is the middle sorted observation (average the two middle values for even n). Mode is the most frequent value. Variance and standard deviation quantify spread. The median is more robust to outliers.","x̄=Σxᵢ/n\ns²=Σ(xᵢ−x̄)²/(n−1)\nPopulation variance divides by N, not N−1.","Data 2,4,6: mean=4; sample variance=(4+0+4)/2=4; sample SD=2. Median=4.","Distinguish sample variance from population variance. Standard deviation has the original measurement units."),
+L("Sampling, standard error & CLT","A random sample helps avoid selection bias. The law of large numbers describes convergence of the sample mean to the population mean. The central limit theorem approximates the sampling distribution of the mean as normal under suitable iid finite-variance conditions.","SE(x̄)=σ/√n (known population SD)\nEstimated SE=s/√n","If σ=12 and n=36, SE=12/6=2. Increasing n from 36 to 144 halves SE to 1.","The CLT does not say the raw observations become normal."),
+L("Confidence intervals & hypothesis testing","A confidence interval is generated by a method with a stated long-run coverage rate. A null hypothesis is tested against an alternative using a statistic. A p-value measures how unusual results at least as extreme would be under the null, not its probability of being true.","Approx. 95% CI (known σ): x̄±1.96σ/√n\nReject H₀ when p≤α (for the specified test)","A mean of 50 with SE=2 yields approximate 95% CI [46.08,53.92]. At α=0.05, p=0.03 means reject H₀.","Failure to reject is not proof H₀ is true. Small p-values do not imply practical importance."),
+L("Covariance, correlation & regression","Covariance tracks joint movement. Pearson correlation normalizes covariance to [−1,1]. Simple linear regression fits a line by minimizing squared residuals. Its slope equals covariance divided by variance of x (using consistent sample conventions).","r=Cov(X,Y)/(sₓsᵧ)\nŷ=b₀+b₁x, b₁=Cov(X,Y)/Var(X)\nResidual=y−ŷ","If covariance=6, sₓ=2 and sᵧ=4, r=0.75. If Var(X)=4, regression slope=1.5.","Correlation does not establish causality. Zero correlation does not rule out nonlinear dependence.")
+],questions:[
+Q("Find the mean of 3, 5, 7, 9.",["5","6","7","24"],1,"(3+5+7+9)/4=6."),
+Q("Find the median of 1, 2, 4, 100.",["2","3","4","26.75"],1,"Average the two middle values: (2+4)/2=3."),
+Q("Sample variance of 1, 3, 5 is:",["8/3","2","4","8"],2,"Mean=3; sum squared deviations=8; divide by n−1=2."),
+Q("If σ=20 and n=100, what is the standard error of the mean?",["0.2","2","10","20"],1,"20/√100=2."),
+Q("At α=0.05, a p-value of 0.02 suggests:",["Accept H₀ as proven","Reject H₀","P(H₀)=0.02","Increase α to 0.5"],1,"The p-value is below the significance level."),
+Q("Cov(X,Y)=−6, SD(X)=3, SD(Y)=4. Pearson r=?",["−2","−0.5","0.5","−6"],1,"−6/(3×4)=−0.5.")
+],resources:[
+R("Geekflare — Statistics for Data Science","https://geekflare.com/learn-statistics-for-data-science/","20 courses"),
+R("365 Data Science — Videos","https://www.youtube.com/c/365DataScience/videos","Variable"),
+R("Harvard edX — Statistical Inference and Modeling","https://www.edx.org/course/statistical-inference-modeling-high-harvardx-ph525-3x-1","4 weeks"),
+R("Harvard edX — Statistics and R","https://www.edx.org/course/statistics-r-harvardx-ph525-1x-1","4 weeks"),
+R("Columbia edX — Statistical Thinking","https://www.edx.org/course/statistical-thinking-data-science-columbiax-ds101x-1","5 weeks"),
+R("Varsity Tutors — Statistics Practice Tests","https://www.varsitytutors.com/statistics-practice-tests","Practice")
+]},
+{id:"diff",name:"Differential Calculus",symbol:"d/dx",desc:"Limits, derivatives, chain rule, optimization and partial derivatives.",lessons:[
+L("Limits & continuity","A limit describes the value a function approaches near a point, regardless of its value at that point. Continuity at a point requires the function value and the limit to exist and agree. Evaluate limits by substitution when continuous, or simplify indeterminate expressions.","lim(x→a) f(x)=L\nlim(h→0) [f(x+h)−f(x)]/h defines f′(x)","lim(x→2)(x²−4)/(x−2)=lim(x→2)(x+2)=4. The original quotient is undefined at x=2, but its limit exists.","0/0 is indeterminate, not 0 or 1."),
+L("Derivatives & basic rules","A derivative is the instantaneous rate of change (slope of a tangent). Differentiate powers using the power rule. Derivatives add linearly. Exponential and logarithmic derivatives have standard forms.","d(xⁿ)/dx=nxⁿ⁻¹\n(eˣ)′=eˣ; (ln x)′=1/x\n(sin x)′=cos x; (cos x)′=−sin x","f(x)=3x³−2x+5 gives f′(x)=9x²−2. At x=2, the tangent slope is 34.","A constant differentiates to zero. Trigonometric derivative formulas assume radians."),
+L("Product, quotient & chain rules","Products use two terms, quotients use the denominator squared, and composite functions use the chain rule. Identify the outer and inner functions before differentiating.","(uv)′=u′v+uv′\n(u/v)′=(u′v−uv′)/v²\n(f(g(x)))′=f′(g(x))g′(x)","d[(3x+1)⁴]/dx=4(3x+1)³×3=12(3x+1)³. d[x eˣ]/dx=eˣ+xeˣ.","Do not omit the derivative of the inner function."),
+L("Optimization & partial derivatives","Critical points occur when f′=0 or f′ is undefined within the domain. For twice-differentiable functions, f″>0 at a stationary point implies a local minimum; f″<0 implies a maximum. Check endpoints in constrained intervals. A partial derivative holds other variables fixed.","∇f=(∂f/∂x,∂f/∂y,…)\nf′(x*)=0 and f″(x*)>0 → local minimum","f(x)=x²−6x+10. f′=2x−6=0 at x=3; f″=2>0. Minimum f(3)=1. For f(x,y)=x²y+3y², ∂f/∂x=2xy.","f′=0 alone does not prove a minimum (e.g., x³ at x=0).")
+],questions:[
+Q("lim(x→3) (x²−9)/(x−3) equals:",["0","3","6","Undefined"],2,"Factor (x−3)(x+3), cancel for x≠3, then take the limit."),
+Q("Derivative of 5x⁴−3x²+7 is:",["20x³−6x","20x⁴−6x²","5x³−3x","20x³−3x"],0,"Apply the power rule term by term."),
+Q("Find d/dx ln(2x) for x>0.",["1/(2x)","2/x","1/x","ln 2"],2,"Chain rule: 2/(2x)=1/x."),
+Q("Derivative of x²eˣ is:",["2xeˣ","x²eˣ","eˣ(x²+2x)","2xe²ˣ"],2,"Use the product rule."),
+Q("Where does x²−8x+9 attain its minimum?",["x=−4","x=4","x=8","x=0"],1,"f′=2x−8=0 at x=4, f″=2>0."),
+Q("For f(x,y)=3x²y+y², ∂f/∂y = ?",["6xy","3x²+2y","3x²","6x+y"],1,"Hold x fixed while differentiating with respect to y.")
+],resources:[
+R("Organic Chemistry Tutor — Understand Calculus","https://www.youtube.com/watch?v=WsQQvHm4lSw","35 min"),
+R("Khan Academy — Differential Calculus","https://www.khanacademy.org/math/differential-calculus","6 units"),
+R("freeCodeCamp — Full Course","https://www.youtube.com/watch?v=HfACrKJ_Y2w","12h")
+]},
+{id:"integral",name:"Integral Calculus",symbol:"∫",desc:"Antiderivatives, definite integrals, substitution and integration by parts.",lessons:[
+L("Antiderivatives & indefinite integrals","An indefinite integral represents a family of antiderivatives. Integration reverses differentiation. Add an arbitrary constant C since derivatives erase constants. Use the special log formula for x⁻¹.","∫xⁿ dx=xⁿ⁺¹/(n+1)+C, n≠−1\n∫(1/x) dx=ln|x|+C\n∫eˣ dx=eˣ+C","∫(6x²−4)dx=2x³−4x+C. Differentiate the answer to check it.","The power rule does not work for exponent −1. Include +C."),
+L("Definite integrals & fundamental theorem","A definite integral computes signed accumulated area or quantity over an interval. If F′=f, the fundamental theorem evaluates it by subtracting endpoint antiderivatives. Area below the axis contributes negatively.","∫ₐᵇ f(x)dx=F(b)−F(a)\n∫ₐᵇ f=−∫ᵦᵃ f","∫₀² 3x² dx=[x³]₀²=8. ∫₋₁¹ x dx=0 because negative and positive signed areas cancel.","Signed integral is not always geometric area; split at zeros and use absolute values for area."),
+L("Substitution","Substitution reverses the chain rule. Set a convenient inner expression to u and express its differential in terms of dx. For definite integrals, either change bounds to u values or substitute back before evaluating.","u=g(x), du=g′(x)dx\n∫ f(g(x))g′(x) dx=∫f(u)du","∫2x cos(x²)dx: u=x², du=2x dx. Result sin(u)+C=sin(x²)+C.","Do not leave x and u mixed in a fully substituted integral."),
+L("Integration by parts & applications","Integration by parts reverses the product rule. Choose u to simplify when differentiated, and dv to integrate easily. Definite integrals can also calculate average value and normalize continuous densities.","∫u dv=uv−∫v du\nAverage of f on [a,b]=(1/(b−a))∫ₐᵇ f(x)dx","∫x eˣdx: u=x, dv=eˣdx; v=eˣ. Answer xeˣ−eˣ+C. Average of x² on [0,3]=(1/3)×9=3.","Use the minus sign in integration by parts, and apply endpoints to the full expression.")
+],questions:[
+Q("Evaluate ∫ 4x³ dx.",["4x⁴+C","x⁴+C","12x²+C","x³+C"],1,"Increase the exponent to 4 and divide by 4."),
+Q("Evaluate ∫₀³ 2x dx.",["6","9","18","3"],1,"[x²]₀³=9."),
+Q("Evaluate ∫ 1/x dx.",["x²/2+C","−1/x²+C","ln|x|+C","eˣ+C"],2,"ln|x| differentiates to 1/x for x≠0."),
+Q("Evaluate ∫ 3x² e^(x³) dx.",["e^(x³)+C","3e^(x³)+C","x³eˣ+C","eˣ+C"],0,"Use u=x³; du=3x² dx."),
+Q("Evaluate ∫ x cos x dx.",["x sin x + cos x+C","x sin x−cos x+C","sin x+C","x² sin x+C"],0,"Integration by parts: x sin x−∫sin x dx=x sin x+cos x+C."),
+Q("Average value of f(x)=x on [2,6] is:",["2","4","8","16"],1,"(1/4)∫₂⁶ x dx=(1/4)(18−2)=4.")
+],resources:[
+R("Khan Academy — Introduction to Integral Calculus","https://www.khanacademy.org/math/ap-calculus-ab/ab-integration-new/ab-6-1/v/introduction-to-integral-calculus","Course units"),
+R("freeCodeCamp — Full Course","https://www.youtube.com/watch?v=7gigNsz4Oe8","7h"),
+R("Calculus 2 — Full Course","https://www.youtube.com/watch?v=h4Vhh7aFmWw","10h"),
+R("MIT OCW — Mathematics Courses","https://ocw.mit.edu/courses/mathematics/","Variable")
+]},
+{id:"ode",name:"Differential Equations",symbol:"y′",desc:"First-order equations, initial values, exponential models and second order.",lessons:[
+L("Order, solutions & initial conditions","A differential equation relates an unknown function to one or more derivatives. Its order is the highest derivative present. A general solution contains arbitrary constants; initial conditions determine a particular solution when appropriate existence and uniqueness conditions hold.","y′=f(t,y)\ny(t₀)=y₀ (initial condition)","y′=6t gives y=3t²+C. If y(0)=2, C=2, hence y=3t²+2.","The order is not the largest exponent on a derivative."),
+L("Separable equations & growth/decay","Separate variables for dy/dt=g(t)h(y), integrate both sides, and solve for y if possible. Check constant equilibrium solutions lost by dividing by h(y). The simplest proportional model has an exponential solution.","dy/dt=ky → y(t)=y(0)eᵏᵗ\n∫dy/h(y)=∫g(t)dt+C","dy/dt=2y, y(0)=3. Separate: ln|y|=2t+C. Thus y=3e²ᵗ. For negative k, positive y decays.","Dividing by y excludes y=0; check equilibrium solutions separately."),
+L("First-order linear equations","A first-order linear ODE has form y′+p(t)y=q(t). Multiply by the integrating factor, then recognize a product derivative. Integrate and apply initial conditions.","μ(t)=e^(∫p(t)dt)\n(μy)′=μq\ny=(∫μq dt+C)/μ","y′+2y=6. μ=e²ᵗ, so (e²ᵗy)′=6e²ᵗ. Integrate: e²ᵗy=3e²ᵗ+C; y=3+Ce⁻²ᵗ.","The integrating factor uses p(t), not q(t)."),
+L("Second-order equations & Euler’s method","For homogeneous constant-coefficient second-order equations, try y=eʳᵗ and solve the characteristic polynomial. Distinct real roots give a linear combination of exponentials. Euler's method approximates first-order solutions numerically using the current slope.","ay″+by′+cy=0 → ar²+br+c=0\nEuler: yₙ₊₁=yₙ+h f(tₙ,yₙ)","y″−3y′+2y=0 gives (r−1)(r−2)=0, so y=C₁eᵗ+C₂e²ᵗ. For y′=y, y(0)=1, h=0.1, Euler gives y(0.1)≈1.1.","Euler is approximate, and a large step can be inaccurate or unstable.")
+],questions:[
+Q("What is the order of y″+4y′+y=0?",["0","1","2","4"],2,"The highest derivative is y″."),
+Q("Solve y′=4t with y(0)=1.",["y=4t+1","y=2t²+1","y=4t²","y=t²+4"],1,"Integrate 4t to obtain 2t²+C; C=1."),
+Q("If y′=−3y and y(0)=5, then y(t)=?",["5e³ᵗ","−3e⁵ᵗ","5e⁻³ᵗ","5−3t"],2,"The proportional decay equation has solution y₀eᵏᵗ."),
+Q("Integrating factor for y′+3y=t is:",["eᵗ","e³ᵗ","3t","t²/2"],1,"μ=e^(∫3dt)=e³ᵗ."),
+Q("Solve the characteristic equation for y″−5y′+6y=0.",["r=−2,−3","r=2,3","r=1,6","r=0,5"],1,"r²−5r+6=(r−2)(r−3)."),
+Q("Euler step for y′=2y, y₀=3, h=0.1 gives:",["3.2","3.6","6","0.6"],1,"y₁=3+0.1×2×3=3.6.")
+],resources:[
+R("The Math Sorcerer — Lecture Series","https://www.youtube.com/playlist?list=PLO1y6V1SXjjO-wHEYaM-2yyNU28RqEyLX","26 videos · 30h"),
+R("MIT OCW — Differential Equations and Linear Algebra","https://ocw.mit.edu/courses/res-18-009-learn-differential-equations-up-close-with-gilbert-strang-and-cleve-moler-fall-2015/pages/differential-equations-and-linear-algebra/","55 videos"),
+R("MIT OCW — Differential Equations Lectures","https://ocw.mit.edu/courses/18-03-differential-equations-spring-2010/video_galleries/video-lectures/","33 lectures · 27h"),
+R("Varsity Tutors — Calculus Practice Tests","https://www.varsitytutors.com/calculus_1-practice-tests#practice-tests-section","Practice")
+]},
+{id:"discrete",name:"Discrete Mathematics",symbol:"∪",desc:"Logic, sets, combinatorics, sequences, proof and graphs.",lessons:[
+L("Logic, quantifiers & sets","A proposition is a statement with a truth value. An implication P⇒Q is false only when P is true and Q false. Quantifiers assert existence or universality. Sets collect distinct objects; union includes either, intersection includes both.","¬(P∧Q)=¬P∨¬Q\n¬(∀x P(x))=∃x ¬P(x)\n|A∪B|=|A|+|B|−|A∩B|","A={1,2,3}, B={3,4}. A∪B={1,2,3,4}; A∩B={3}; |A∪B|=4. Negation of all students passed: at least one student did not pass.","The converse Q⇒P is not logically equivalent to P⇒Q; the contrapositive is."),
+L("Counting, permutations & combinations","Multiplication principle counts choices across successive independent stages. Permutations count ordered selections; combinations count unordered selections. Use factorials for finite distinct objects without replacement.","n!=n(n−1)…1; 0!=1\nP(n,k)=n!/(n−k)!\nC(n,k)=n!/[k!(n−k)!]","Choose 2 from 5: C(5,2)=10. Order 2 from 5: P(5,2)=20. A 3-digit code with repetition allowed has 10³ possibilities.","Order matters for permutations, not combinations. Check replacement and repeated objects."),
+L("Sequences, induction & recurrence","Arithmetic sequences add a fixed difference; geometric sequences multiply by a fixed ratio. Induction proves a base case, then the next step from the assumption the current case holds. Recurrence relations define later terms from earlier terms.","Arithmetic: aₙ=a₁+(n−1)d\nGeometric: aₙ=a₁rⁿ⁻¹\nΣ(k=1→n) k=n(n+1)/2","For a₁=2, r=3, a₄=2×3³=54. For recurrence aₙ=2aₙ₋₁ with a₁=3, a₄=24.","A successful induction needs a base case and a valid implication n→n+1."),
+L("Graphs, relations & functions","A graph consists of vertices and edges. Degree counts incident edges (a loop counts twice in undirected graphs). A tree is connected and acyclic. A relation can be reflexive, symmetric and transitive; all three imply an equivalence relation.","Undirected graph: Σ deg(v)=2|E|\nTree with n vertices: |E|=n−1","A tree with 7 vertices has 6 edges. In an undirected graph with 5 edges, total vertex degree is 10.","A graph with n−1 edges need not be a tree unless connected (or acyclic).")
+],questions:[
+Q("The negation of “Every x satisfies P(x)” is:",["Every x fails P(x)","Some x fails P(x)","Some x satisfies P(x)","No x exists"],1,"Negating universal quantification gives an existential counterexample."),
+Q("If |A|=7, |B|=5, |A∩B|=2, find |A∪B|.",["12","10","14","2"],1,"7+5−2=10."),
+Q("How many ways can 3 people be chosen from 6 (order irrelevant)?",["18","20","120","216"],1,"C(6,3)=20."),
+Q("How many ordered arrangements of 2 distinct objects chosen from 5?",["10","20","25","120"],1,"P(5,2)=5×4=20."),
+Q("The 5th term of 3, 6, 12, … is:",["24","30","48","96"],2,"3×2⁴=48."),
+Q("An undirected graph without loops has 8 edges. Sum of vertex degrees?",["8","16","64","4"],1,"Each edge contributes two degree counts.")
+],resources:[
+R("My Lesson — Discrete Mathematics","https://www.youtube.com/watch?v=UwYJUKVc-Hs","6h"),
+R("TutorialsPoint — Discrete Mathematics","https://www.tutorialspoint.com/discrete_mathematics/index.htm","Lessons"),
+R("MIT OCW — Mathematics for Computer Science","https://ocw.mit.edu/courses/6-042j-mathematics-for-computer-science-fall-2010/","Full course")
+]},
+{id:"python",name:"Python Programming",symbol:"Py",desc:"Types, control flow, data structures, functions and numerical foundations.",lessons:[
+L("Variables, types & operators","Python variables are names bound to objects. Common types are int, float, bool and str. Arithmetic includes division, floor division, modulo and exponentiation. Comparison and Boolean operators evaluate conditions.","/ true division; // floor division; % remainder\n** exponentiation; == equality; = assignment","<code>7 / 2</code> gives 3.5, <code>7 // 2</code> gives 3, <code>7 % 2</code> gives 1. <code>2 ** 3</code> gives 8.","Floor division rounds down, even for negatives: −7 // 2 is −4. == is comparison, not assignment."),
+L("Control flow & iteration","If/elif/else chooses a branch by condition. For loops iterate over a collection; while loops continue while a condition is true. range(start, stop, step) excludes the stop value. break exits the loop; continue skips to the next iteration.","range(5) → 0,1,2,3,4\nrange(2,7,2) → 2,4,6","<code>sum(range(1,5))</code> = 1+2+3+4 = 10. A loop printing i*i for i in range(3) prints 0,1,4.","Indentation defines code blocks. Watch for off-by-one errors caused by exclusive endpoints."),
+L("Lists, tuples, dictionaries & slicing","Lists are ordered mutable sequences, tuples are immutable sequences, dictionaries map unique keys to values, and sets store distinct elements. Indexing starts at zero; negative indices count from the end. Slices exclude the stop index.","a[start:stop:step]\n[x*x for x in range(4)] → [0,1,4,9]","If a=[10,20,30,40], a[1:3] gives [20,30], a[-1] gives 40. len(set([1,1,2])) gives 2.","Assigning b=a aliases the same list. Use a.copy() for a shallow copy."),
+L("Functions & numerical Python","Define reusable functions with def and return. Local variables live inside a function. Use built-ins such as sum, len and min. NumPy (if installed) adds arrays, vectorized arithmetic, and matrix operations; learn its basic distinction from lists.","def mean(xs): return sum(xs)/len(xs)\nNumPy: a*b elementwise; a @ b matrix product","For xs=[2,4,9], mean(xs)=5. With NumPy array np.array([1,2]), multiplying by 2 gives array([2,4]); list [1,2]*2 gives [1,2,1,2].","Do not divide by len(xs) if xs is empty. A function without return returns None.")
+],questions:[
+Q("What does 17 // 5 evaluate to?",["3.4","3","2","4"],1,"Floor division rounds down to 3."),
+Q("What is the result of sum(range(1, 5))?",["15","10","9","6"],1,"range excludes 5, so 1+2+3+4=10."),
+Q("Given a=[10,20,30,40], what is a[1:3]?",["[10,20,30]","[20,30]","[20,30,40]","[10,20]"],1,"Start at index 1 and stop before index 3."),
+Q("What is len(set([2,2,3,4,4]))?",["5","2","3","4"],2,"The distinct elements are 2,3,4."),
+Q("What does this return?\ndef f(x):\n    return x*x+1\nf(4)",["9","16","17","None"],2,"4×4+1=17."),
+Q("Given a=[1,2], b=a, b.append(3), what is a?",["[1,2]","[3]","[1,2,3]","None"],2,"Both variables reference the same mutable list.")
+],resources:[
+R("Traversy Media — Python Videos","https://www.youtube.com/channel/UC29ju8bIPH5as8OGnQzwJyA/search?query=python","Multiple videos"),
+R("Mosh Hamedani — Python Cheat Sheet","https://programmingwithmosh.com/wp-content/uploads/2019/02/Python-Cheat-Sheet.pdf","1h"),
+R("CS Dojo — Python for Beginners","https://www.youtube.com/channel/UCxX9wt5FWQUAAz4UrysqK9A","Multiple videos"),
+R("Derek Banas — Programming Videos","https://www.youtube.com/channel/UCwRXb5dUK4cvsHbx-rGzSgw","Multiple videos"),
+R("freeCodeCamp — Python Articles","https://www.freecodecamp.org/news/tag/python/","Articles"),
+R("thenewboston — Python Videos","https://www.youtube.com/user/thenewboston","Multiple videos"),
+R("UC San Diego edX — Python for Data Science","https://www.edx.org/course/python-for-data-science","10 weeks")
+]}
+];
+const mockBank={
+algebra:[
+Q("Find the real domain of f(x)=√(2x−6)/(x−5).",["x≥3, x≠5","x>3","x≤3, x≠5","All real x except 5"],0,"The radicand requires 2x−6≥0 and denominator cannot be zero."),
+Q("Solve 3^(2x−1)=27.",["x=1","x=2","x=3","x=4"],1,"27=3³, so 2x−1=3 and x=2."),
+Q("What is the vertex x-coordinate of f(x)=2x²−12x+7?",["−3","3","6","−6"],1,"−b/(2a)=12/4=3."),
+Q("Solve |2x−1|=5.",["3 only","−2 only","−2 and 3","−3 and 2"],2,"Set 2x−1=5 or −5, giving x=3 or −2.")
+],
+linear:[
+Q("For A=[[1,2],[0,3]] and B=[[2,0],[1,4]], what is the first row of AB?",["[2,8]","[4,8]","[2,4]","[3,6]"],1,"First row column products: 1×2+2×1=4; 1×0+2×4=8."),
+Q("What is the rank of [[1,2,3],[2,4,6],[0,1,1]]?",["1","2","3","0"],1,"Row 2 duplicates row 1 up to scaling; rows 1 and 3 are independent."),
+Q("If A=[[2,1],[0,1]], solve Ax=[7,3]ᵀ.",["[2,3]ᵀ","[3,2]ᵀ","[7,3]ᵀ","[4,3]ᵀ"],0,"Second equation gives x₂=3, first gives 2x₁+3=7, so x₁=2."),
+Q("Project u=(2,4) onto v=(1,1).",["(2,2)","(3,3)","(4,4)","(6,6)"],1,"(u·v)/(v·v)=6/2=3, times v.")
+],
+prob:[
+Q("A fair coin is flipped four times. P(exactly three heads)?",["1/16","1/4","3/8","1/2"],1,"C(4,3)/2⁴=4/16=1/4."),
+Q("P(A)=0.3, P(B|A)=0.9, and P(B|Aᶜ)=0.2. Find P(B).",["0.27","0.41","0.59","0.9"],1,"Total probability: 0.3×0.9+0.7×0.2=0.41."),
+Q("If E[X]=4 and Var(X)=3, find E[2X+1] and Var(2X+1).",["9, 6","9, 12","8, 12","5, 4"],1,"Expectation transforms linearly; variance scales by 2²."),
+Q("X is normal with μ=10, σ=2. What is the z-score of X=7?",["1.5","−1.5","−3","3.5"],1,"z=(7−10)/2=−1.5.")
+],
+stats:[
+Q("The data 2,4,4,6 have what sample variance?",["2","8/3","4","8"],1,"Mean=4, squared deviations sum to 8, divide by 3."),
+Q("A mean estimate is 100 with SE=5. Approximate 95% normal CI?",["[95,105]","[90.2,109.8]","[80,120]","[99,101]"],1,"100±1.96×5 = 100±9.8."),
+Q("A test has p=0.07 at α=0.05. Which statement is correct?",["The null is proven","Reject the null","Fail to reject the null","The null has 7% probability"],2,"0.07 exceeds α; evidence is insufficient to reject."),
+Q("A fitted line is ŷ=1+2x. For x=3 and y=9, what is the residual?",["−2","2","7","9"],1,"Predicted y=7, residual=9−7=2.")
+],
+diff:[
+Q("What is the derivative of (x²+1)³?",["3(x²+1)²","6x(x²+1)²","6x(x²+1)³","3x²(x²+1)²"],1,"Apply the chain rule: 3(x²+1)²×2x."),
+Q("Differentiate (x+1)/(x−1) for x≠1.",["2/(x−1)²","−2/(x−1)²","1","−1/(x−1)"],1,"Quotient rule gives ((x−1)−(x+1))/(x−1)²."),
+Q("For f(x)=x³−3x, which stationary point is a local maximum?",["x=1","x=−1","x=0","Neither"],1,"f′=3x²−3; f″=6x, negative at x=−1."),
+Q("For f(x,y)=e^(xy), what is ∂f/∂x?",["xe^(xy)","ye^(xy)","e^(xy)","xye^(xy)"],1,"Differentiate xy with respect to x to obtain y.")
+],
+integral:[
+Q("Evaluate ∫₁² 3/x dx.",["3","3 ln 2","ln 3","6 ln 2"],1,"3[ln x]₁²=3ln2."),
+Q("Evaluate ∫₀¹ (2x+3)dx.",["3","4","5","6"],1,"[x²+3x]₀¹=4."),
+Q("Evaluate ∫ x/(1+x²) dx.",["ln(1+x²)+C","(1/2)ln(1+x²)+C","1/(1+x²)+C","x²ln(1+x²)+C"],1,"Let u=1+x², du=2x dx."),
+Q("Evaluate ∫ ln x dx for x>0.",["x ln x−x+C","1/x+C","x ln x+C","ln(x²)+C"],0,"Integration by parts with u=ln x, dv=dx.")
+],
+ode:[
+Q("Solve dy/dt=ty for y(0)=2.",["2eᵗ","2e^(t²/2)","2e^(2t)","t²+2"],1,"Separate: ln|y|=t²/2+C."),
+Q("Solve y′+y=4, y(0)=1.",["4−3e⁻ᵗ","4+eᵗ","1+4e⁻ᵗ","4−3eᵗ"],0,"General solution 4+Ce⁻ᵗ; C=−3."),
+Q("Which solves y″+y=0?",["eᵗ","t²","cos t","t"],2,"Second derivative of cos t is −cos t."),
+Q("Euler’s method for y′=t+y, t₀=0,y₀=2,h=0.5 gives y₁=?",["2.5","3","4","1"],1,"2+0.5×(0+2)=3.")
+],
+discrete:[
+Q("How many distinct unordered committees of 4 can be selected from 8 people?",["32","70","1680","4096"],1,"C(8,4)=8!/(4!4!)=70."),
+Q("Which is the contrapositive of P⇒Q?",["Q⇒P","¬P⇒¬Q","¬Q⇒¬P","P⇒¬Q"],2,"The logically equivalent contrapositive reverses and negates both."),
+Q("A geometric sequence starts at 5 and has ratio 2. Sum of first 4 terms?",["40","75","80","35"],1,"5+10+20+40=75."),
+Q("A connected acyclic undirected graph has 12 vertices. How many edges?",["11","12","13","24"],0,"A tree has n−1 edges.")
+],
+python:[
+Q("What is [x*x for x in range(6) if x%2==0]?",["[0,4,16]","[4,16,36]","[0,2,4]","[1,9,25]"],0,"Even inputs are 0,2,4; square them."),
+Q("What is the final value of s?\ns=0\nfor i in range(4):\n    s+=2*i",["6","8","12","20"],2,"2×(0+1+2+3)=12."),
+Q("What does {'a':2,'b':3}.get('c',0) return?",["None","0","KeyError","3"],1,"get returns its supplied default for a missing key."),
+Q("What is [1,2,3] * 2 in standard Python?",["[2,4,6]","[1,2,3,1,2,3]","[1,4,9]","TypeError"],1,"List multiplication repeats the list.")
+]};
+const plan=[
+["1","College Algebra","Refresh equations, domains, logs, graphs and systems."],
+["2","Linear Algebra","Work through vector products, dimensions, elimination, determinants and eigenvalues."],
+["3","Probability","Practice events, conditional probability, Bayes and independent trials."],
+["4","Statistics","Calculate sample statistics, standard errors, intervals and correlation."],
+["5","Differential Calculus","Drill limits, derivative rules, stationary points and partial derivatives."],
+["6","Integral Calculus","Master antiderivatives, bounds, substitution and integration by parts."],
+["7","Differential Equations","Solve separable and linear equations; practice simple initial-value problems."],
+["8","Discrete Mathematics","Practice logic, counting, sequences and elementary graphs."],
+["9","Python Programming","Predict code output and revise lists, functions and loops."],
+["10","Mock test and review","Attempt the mock in one sitting; revisit every missed question. Repeat targeted practice before the official test."]
+];
+const KEY="quantprep_v1", fresh=()=>({done:{},best:{},lastMock:null,mock:null});
+let state=fresh();
+try{const saved=JSON.parse(localStorage.getItem(KEY)||"null");if(saved&&typeof saved==="object")state={...fresh(),...saved};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){showStorageWarning=true;}}
+let showStorageWarning=false;
+const total=modules.reduce((n,m)=>n+m.lessons.length,0);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const textLink=(r)=>`<a class="resource" href="${esc(r.url)}" target="_blank" rel="noopener noreferrer"><b>${esc(r.name)} ↗</b><span>${esc(r.duration)}</span></a>`;
+const shuffled=arr=>{const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a};
+const hydrate=q=>{const order=shuffled(q.choices.map((_,i)=>i));return {...q,choices:order.map(i=>q.choices[i]),a:order.indexOf(q.a)};};
+const lessonKey=(m,i)=>m.id+":"+i;
+const doneCount=m=>m.lessons.filter((_,i)=>state.done[lessonKey(m,i)]).length;
+const completed=()=>modules.reduce((n,m)=>n+doneCount(m),0);
+const pct=(n,d)=>Math.round(100*n/d);
+let view={type:"dashboard"},practice=null,timerId=null;
+function nav(){
+ const views=[["dashboard","Overview"],["plan","Study plan"],["formula","Formula sheet"],["mock","Timed mock test"],["resources","Resource library"]];
+ $("#mainNav").innerHTML=views.map(([id,name])=>`<button data-view="${id}" class="${view.type===id||id==="mock"&&["exam","results"].includes(view.type)?"active":""}">${name}${id==="mock"&&state.mock?"<span class='count'>Resume</span>":""}</button>`).join("");
+ $("#moduleNav").innerHTML=modules.map(m=>`<button data-module="${m.id}" class="${view.module===m.id?"active":""}">${m.name}<span class="count">${doneCount(m)}/${m.lessons.length}</span></button>`).join("");
+ $("#navPct").textContent=pct(completed(),total)+"%";$("#navBar").style.width=pct(completed(),total)+"%";
+}
+function header(label,title,sub="",right=""){return `<div class="top"><div><div class="eyebrow">${esc(label)}</div><h1>${esc(title)}</h1>${sub?`<p class="muted" style="margin:0">${esc(sub)}</p>`:""}</div><div class="stack"><button class="btn mobile-toggle" data-menu aria-label="Open navigation">☰</button>${right}</div></div>`;}
+function footer(){return `<div class="footer">Independent preparation tool based on the provided subject list and test rules. Not affiliated with the admissions provider; question coverage and difficulty are illustrative, not official. ${showStorageWarning?"Browser storage is unavailable; progress may be lost on reload.":"Progress is stored locally in this browser."}</div>`;}
+function go(type, extra={}){
+ view={type,...extra}; $("#nav").classList.remove("open");
+ render();window.scrollTo({top:0,behavior:"instant"});$("#main").focus({preventScroll:true});
+}
+function moduleCard(m){let n=doneCount(m);return `<button class="card module" data-module="${m.id}"><div class="symbol">${esc(m.symbol)}</div><h3>${m.name}</h3><p>${m.desc}</p><div class="flex-row small"><span>${n}/${m.lessons.length} lessons</span><b>${state.best[m.id]!==undefined?state.best[m.id]+"% quiz":"Study →"}</b></div><div class="progress" style="margin-top:10px"><i style="width:${pct(n,m.lessons.length)}%"></i></div></button>`;}
+function dashboard(){
+ const quizzes=modules.filter(m=>state.best[m.id]!==undefined), avg=quizzes.length?Math.round(quizzes.reduce((n,m)=>n+state.best[m.id],0)/quizzes.length):null;
+ const next=modules.find(m=>doneCount(m)<m.lessons.length)||modules[0]; const nextI=next.lessons.findIndex((_,i)=>!state.done[lessonKey(next,i)]);
+ return header("Quantitative proficiency","Your study workspace","Build the mathematical and Python foundations for the MScFE admissions test.")+
+ `<section class="hero"><div><div class="eyebrow">Admission preparation</div><h2 style="font-size:32px;letter-spacing:-1.2px;line-height:1.15;">Study the foundations.<br>Prove your readiness.</h2><p>Review concepts, solve worked examples, practise each subject and attempt an independent timed mock before your official test.</p><div class="hero-actions"><button class="btn primary" data-module="${next.id}" data-lesson="${Math.max(nextI,0)}">Continue learning →</button><button class="btn secondary" data-view="mock">${state.mock?"Resume mock":"Start mock test"}</button></div></div><div class="facts"><div class="fact"><strong>120m</strong><span>Official time limit</span></div><div class="fact"><strong>75%</strong><span>Official passing grade</span></div><div class="fact"><strong>2</strong><span>Official attempts</span></div><div class="fact"><strong>7d</strong><span>Official retry wait</span></div></div></section>
+ <div class="stat-grid"><div class="card stat"><div class="muted small">Lessons completed</div><div class="value">${completed()} <span class="muted small">/ ${total}</span></div><div class="progress"><i style="width:${pct(completed(),total)}%"></i></div></div><div class="card stat"><div class="muted small">Module quizzes attempted</div><div class="value">${quizzes.length} <span class="muted small">/ 9 subjects</span></div><div class="muted small">${avg===null?"No scores recorded":avg+"% average of best scores"}</div></div><div class="card stat"><div class="muted small">Latest mock result</div><div class="value">${state.lastMock?state.lastMock.score+"%":"—"}</div><div class="muted small">${state.lastMock?(state.lastMock.score>=75?"At or above the mock threshold":"Below the mock threshold"):"Not attempted"}</div></div></div>
+ <div class="section-head"><h2>Curriculum</h2><span class="muted small">9 subjects · 36 lessons</span></div><div class="module-grid">${modules.map(moduleCard).join("")}</div>
+ <div class="section-head"><h2>Before the official test</h2></div><div class="card"><p>Use the timed mock as a diagnostic, not a guarantee of admission. Aim to solve questions without relying on notes and revisit weak subjects until you can explain every answer.</p><div class="callout">The official test allows two hours and requires 75%. If you fail the first attempt, the second and final attempt is available after a seven-day cooling-off period. This study tool imposes no limit on practice attempts.</div><button class="btn" data-view="plan">Open study plan</button></div>`;
+}
+function lesson(){
+ const m=modules.find(x=>x.id===view.module), i=Math.max(0,Math.min(m.lessons.length-1,view.lesson||0)), l=m.lessons[i];
+ const done=!!state.done[lessonKey(m,i)];
+ return header("Curriculum",m.name,m.desc)+
+ `<div class="two-column"><article class="card lesson-content"><div class="lesson-breadcrumb">Lesson ${i+1} of ${m.lessons.length} · ${done?"Completed":"In progress"}</div><h2 style="font-size:28px;letter-spacing:-.8px">${esc(l.name)}</h2><h3>Core concept</h3><p>${esc(l.concept)}</p><h3>Key formulas & rules</h3><div class="formula">${esc(l.formula)}</div><div class="worked"><h3>Worked example</h3><p>${l.worked}</p></div><div class="callout"><b>Common mistake:</b> ${esc(l.pitfall)}</div><div class="lesson-nav"><button class="btn" data-module="${m.id}" data-lesson="${i-1}" ${i===0?"disabled":""}>← Previous</button><button class="btn ${done?"":"primary"}" data-complete="${m.id}:${i}">${done?"✓ Completed (undo)":"Mark as complete"}</button>${i===m.lessons.length-1?`<button class="btn primary" data-practice="${m.id}">Module quiz →</button>`:`<button class="btn" data-module="${m.id}" data-lesson="${i+1}">Next →</button>`}</div></article>
+ <aside class="sticky"><div class="card"><div class="flex-row"><h3 style="margin:0">Lessons</h3><span class="tag">${doneCount(m)}/${m.lessons.length}</span></div><div class="progress" style="margin:14px 0"><i style="width:${pct(doneCount(m),m.lessons.length)}%"></i></div><div class="lesson-list">${m.lessons.map((l,j)=>`<button data-module="${m.id}" data-lesson="${j}" class="lesson-choice ${j===i?"active":""} ${state.done[lessonKey(m,j)]?"done":""}">${j+1}. ${esc(l.name)}</button>`).join("")}</div><button style="width:100%;margin-top:14px" class="btn primary" data-practice="${m.id}">Practice quiz · ${m.questions.length} questions</button>${state.best[m.id]!==undefined?`<p class="small muted" style="margin:10px 0 0">Best score: ${state.best[m.id]}%</p>`:""}</div><div class="card" style="margin-top:14px"><h3>Recommended resources</h3>${m.resources.map(textLink).join("")}</div></aside></div>`;
+}
+function startPractice(id){let m=modules.find(x=>x.id===id);practice={id,items:shuffled(m.questions).map(hydrate),answers:[],index:0};go("practice",{module:id});}
+function practiceHTML(){
+ const m=modules.find(x=>x.id===practice.id), n=practice.items.length, i=practice.index, q=practice.items[i], chosen=practice.answers[i], answered=chosen!==undefined;
+ const correct=practice.answers.filter((a,j)=>a===practice.items[j].a).length;
+ if(i>=n){const score=pct(correct,n);return header("Module practice",m.name,"Quiz complete")+`<div class="card"><div class="eyebrow">Your score</div><h1>${score}%</h1><p>${correct} of ${n} questions correct.</p><div class="progress"><i style="width:${score}%"></i></div><div class="stack" style="margin-top:20px"><button class="btn primary" data-practice="${m.id}">Retry quiz</button><button class="btn" data-module="${m.id}">Review lessons</button><button class="btn" data-view="dashboard">Overview</button></div><h2 style="margin-top:25px">Answer review</h2>${practice.items.map((q,j)=>reviewHTML(q,practice.answers[j],j)).join("")}</div>`;}
+ return header("Module practice",m.name,"Answers are explained immediately.")+`<div class="card"><div class="flex-row"><span class="tag">Question ${i+1} of ${n}</span><span class="muted small">${correct} correct</span></div><div class="progress" style="margin:15px 0 22px"><i style="width:${pct(i,n)}%"></i></div><h2 class="question">${esc(q.prompt)}</h2>${q.choices.map((c,j)=>`<button class="option ${answered&&j===q.a?"correct":""} ${answered&&j===chosen&&j!==q.a?"incorrect":""}" data-practice-answer="${j}" ${answered?"disabled":""}><span class="letter">${"ABCD"[j]}</span><span>${esc(c)}</span></button>`).join("")}${answered?`<div class="explanation ${chosen===q.a?"":"bad"}"><b>${chosen===q.a?"Correct":"Not quite"}</b><p style="margin:5px 0 0">${esc(q.why)}</p></div>`:""}<div class="lesson-nav"><button class="btn" data-module="${m.id}">Back to lesson</button><button class="btn primary" data-next-practice ${answered?"":"disabled"}>${i===n-1?"See results":"Next question"} →</button></div></div>`;
+}
+function studyPlan(){return header("Preparation","10-day study plan","Suggested revision sequence — adjust the pace to your baseline.")+`<div class="two-column"><div class="card">${plan.map(([day,name,desc],i)=>`<div class="plan-row"><strong>Day ${day}</strong><div><h3>${name}</h3><p class="muted small">${desc}</p>${i<9?`<button class="btn small" data-module="${modules[i].id}" style="margin-top:10px">Open topic</button>`:`<button class="btn small" data-view="mock" style="margin-top:10px">Open mock test</button>`}</div></div>`).join("")}</div><aside class="card"><h3>Daily structure</h3><p><b>45–60 min:</b> theory and notes</p><p><b>60–90 min:</b> worked problems and external exercises</p><p><b>20–30 min:</b> closed-book quiz and error review</p><div class="callout">If you're weak in calculus or probability, extend the schedule. A 10-day plan is a starting point, not a prediction of how long you need.</div></aside></div>`;}
+function formulas(){return header("Reference","Formula sheet","Review essential formulas and the conditions under which they apply.")+`<div class="module-grid">${modules.map(m=>`<div class="card"><h2>${m.name}</h2>${m.lessons.map(l=>`<h3 class="small" style="margin-bottom:5px">${esc(l.name)}</h3><div class="formula" style="margin-top:5px">${esc(l.formula)}</div>`).join("")}</div>`).join("")}</div>`;}
+function resources(){return header("Reference","Resource library","All recommended resources in your supplied admissions material.")+`<div class="module-grid">${modules.map(m=>`<div class="card"><h2>${m.name}</h2>${m.resources.map(textLink).join("")}</div>`).join("")}</div><div class="callout">Links and durations are carried over from the supplied material; external course availability may change.</div>`;}
+function mockStart(){
+ return header("Assessment","Timed mock test","A separate, 36-question practice assessment across all nine subjects.")+`<div class="two-column"><div class="card"><h2>${state.mock?"Mock in progress":"Start when you are ready"}</h2><div class="facts" style="grid-template-columns:repeat(3,1fr);margin-bottom:20px"><div class="fact" style="background:#ecf6f4"><strong style="color:var(--accent)">36</strong><span style="color:var(--muted)">Questions</span></div><div class="fact" style="background:#ecf6f4"><strong style="color:var(--accent)">120m</strong><span style="color:var(--muted)">Time limit</span></div><div class="fact" style="background:#ecf6f4"><strong style="color:var(--accent)">75%</strong><span style="color:var(--muted)">Target score</span></div></div><ul><li>Four original questions per subject; <b>27/36</b> correct reaches 75%.</li><li>No feedback until submission. You can skip, revisit and flag questions.</li><li>The clock keeps running if you reload or leave the assessment. Unanswered questions count as incorrect.</li><li>The mock is repeatable; it does not consume an official admission attempt.</li></ul><div class="stack"><button class="btn primary" ${state.mock?"data-resume":"data-start-mock"}>${state.mock?"Resume mock test":"Begin 2-hour mock"} →</button>${state.lastMock?`<button class="btn" data-view="results">Latest results</button>`:""}</div></div><aside class="card"><h3>Test conditions</h3><p class="muted small">Set aside an uninterrupted period. Keep notes closed and follow the official provider’s permitted-tool rules when taking their test. The actual test length, format and topic weighting may differ from this practice mock.</p><div class="callout">This mock checks foundational concepts, not official question predictions. A high score here alone is not enough to confirm readiness.</div></aside></div>`;
+}
+function startMock(){
+ const items=shuffled(modules.flatMap(m=>mockBank[m.id].map(q=>({...hydrate(q),topic:m.id}))));state.mock={items,answers:Array(items.length).fill(null),flags:Array(items.length).fill(false),index:0,end:Date.now()+7200000,started:Date.now()};save();go("exam");
+}
+function submitMock(){
+ const m=state.mock;if(!m)return;
+ let marks=m.items.map((q,i)=>m.answers[i]===q.a),score=pct(marks.filter(Boolean).length,m.items.length);
+ state.lastMock={items:m.items,answers:m.answers,score,correct:marks.filter(Boolean).length,elapsed:Math.max(0,Math.min(7200,Math.round((Date.now()-m.started)/1000))),date:new Date().toISOString()};
+ state.mock=null;save();go("results");
+}
+function examHTML(){
+ const m=state.mock;if(!m)return mockStart();
+ const q=m.items[m.index],n=m.items.length,answered=m.answers.filter(a=>a!==null).length,mname=modules.find(x=>x.id===q.topic).name;
+ return header("Timed assessment","Mock examination","Answer every question before the time expires.",`<span class="timer" id="timer" aria-label="Time remaining">--:--:--</span>`)+`<div class="two-column"><div class="card"><div class="flex-row"><span class="tag">${mname}</span><span class="muted small">Question ${m.index+1} of ${n}</span></div><div class="progress" style="margin:16px 0 24px"><i style="width:${pct(answered,n)}%"></i></div><h2 class="question">${esc(q.prompt)}</h2>${q.choices.map((c,j)=>`<button class="option ${m.answers[m.index]===j?"selected":""}" data-exam-answer="${j}" aria-pressed="${m.answers[m.index]===j}"><span class="letter">${"ABCD"[j]}</span><span>${esc(c)}</span></button>`).join("")}<div class="lesson-nav"><button class="btn" data-exam-index="${m.index-1}" ${m.index===0?"disabled":""}>← Previous</button><button class="btn" data-flag>${m.flags[m.index]?"Remove flag":"Flag for review"}</button><button class="btn" data-clear-answer ${m.answers[m.index]===null?"disabled":""}>Clear answer</button>${m.index===n-1?"":`<button class="btn primary" data-exam-index="${m.index+1}">Next →</button>`}</div></div><aside class="card sticky"><div class="flex-row"><h3 style="margin:0">Question navigator</h3><span class="tag">${answered}/${n}</span></div><p class="small muted" style="margin:10px 0">Green: answered · Gold: flagged</p><div class="quizbar">${m.items.map((_,i)=>`<button aria-label="Question ${i+1}${m.answers[i]!==null?", answered":""}${m.flags[i]?", flagged":""}" class="qnum ${m.index===i?"current":""} ${m.answers[i]!==null?"answered":""} ${m.flags[i]?"flagged":""}" data-exam-index="${i}">${i+1}</button>`).join("")}</div><p class="small muted" style="margin:16px 0">${m.flags.filter(Boolean).length} flagged · ${n-answered} unanswered</p><button class="btn primary" style="width:100%" data-submit-mock>Submit mock</button><button class="btn" style="width:100%;margin-top:8px" data-view="mock">Leave (timer continues)</button></aside></div>`;
+}
+function reviewHTML(q,a,i){const ok=a===q.a;return `<div class="review-item"><div class="flex-row"><b class="small">Question ${i+1}</b><span class="tag" style="${ok?"":"background:#fae6e7;color:#922f37"}">${ok?"Correct":a===null||a===undefined?"Unanswered":"Incorrect"}</span></div><p style="margin:7px 0;white-space:pre-wrap">${esc(q.prompt)}</p><details><summary>Show answer and explanation</summary><p style="margin:8px 0" class="small">Your answer: ${a===null||a===undefined?"Not answered":esc(q.choices[a])}</p><p class="small"><b>Correct answer:</b> ${esc(q.choices[q.a])}</p><p class="small muted">${esc(q.why)}</p></details></div>`;}
+function results(){
+ const r=state.lastMock;if(!r)return mockStart();
+ const rows=modules.map(m=>{let qs=r.items.map((q,i)=>[q,i]).filter(([q])=>q.topic===m.id),correct=qs.filter(([q,i])=>r.answers[i]===q.a).length;return{m,correct,n:qs.length};});
+ return header("Assessment results","Mock test results","Use the subject breakdown to direct your next revision session.")+`<div class="stat-grid"><div class="card stat"><div class="muted small">Score</div><div class="value">${r.score}%</div><div class="progress"><i style="width:${r.score}%"></i></div></div><div class="card stat"><div class="muted small">Correct answers</div><div class="value">${r.correct} / ${r.items.length}</div><div class="muted small">Target: 27 correct</div></div><div class="card stat"><div class="muted small">Mock outcome</div><div class="value" style="color:${r.score>=75?"var(--accent)":"var(--red)"}">${r.score>=75?"Pass":"Review"}</div><div class="muted small">${Math.floor(r.elapsed/60)}m ${r.elapsed%60}s used</div></div></div><div class="two-column"><div class="card"><h2>Subject breakdown</h2><table class="score-table"><thead><tr><th>Subject</th><th>Correct</th><th>Score</th></tr></thead><tbody>${rows.map(({m,correct,n})=>`<tr><td><button class="btn small" data-module="${m.id}">${m.name}</button></td><td>${correct}/${n}</td><td><b style="color:${correct/n>=.75?"var(--accent)":"var(--red)"}">${pct(correct,n)}%</b></td></tr>`).join("")}</tbody></table></div><aside class="card"><h3>Next steps</h3><p class="small muted">Prioritize subjects below 75%, solve additional problems outside the site and retake the test when you can explain the methods from memory.</p><button class="btn primary" data-view="mock">Return to mock setup</button></aside></div><div class="card" style="margin-top:20px"><h2>Question review</h2>${r.items.map((q,i)=>reviewHTML(q,r.answers[i],i)).join("")}</div>`;
+}
+function render(){
+ nav();
+ let html="";
+ switch(view.type){case "dashboard":html=dashboard();break;case "lesson":html=lesson();break;case "practice":html=practice?practiceHTML():dashboard();break;case "plan":html=studyPlan();break;case "formula":html=formulas();break;case "resources":html=resources();break;case "mock":html=mockStart();break;case "exam":html=examHTML();break;case "results":html=results();break;default:html=dashboard();}
+ $("#main").innerHTML=html+footer();tick();
+}
+function tick(){
+ if(!state.mock)return;
+ const remaining=Math.max(0,Math.ceil((state.mock.end-Date.now())/1000));
+ if(remaining===0){submitMock();return;}
+ const t=$("#timer");if(!t)return; const hh=String(Math.floor(remaining/3600)).padStart(2,"0"),mm=String(Math.floor(remaining/60)%60).padStart(2,"0"),ss=String(remaining%60).padStart(2,"0");
+ t.textContent=hh+":"+mm+":"+ss;t.classList.toggle("urgent",remaining<=300);
+}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b||b.disabled)return;
+ const d=b.dataset;
+ if("menu" in d){$("#nav").classList.toggle("open");return;}
+ if("view" in d){go(d.view);return;}
+ if("module" in d){const m=modules.find(x=>x.id===d.module);if(!m)return;const first=m.lessons.findIndex((_,i)=>!state.done[lessonKey(m,i)]);go("lesson",{module:m.id,lesson:d.lesson!==undefined?Number(d.lesson):Math.max(0,first)});return;}
+ if("complete" in d){state.done[d.complete]=!state.done[d.complete];save();render();return;}
+ if("practice" in d){startPractice(d.practice);return;}
+ if("practiceAnswer" in d&&practice&&practice.answers[practice.index]===undefined){practice.answers[practice.index]=Number(d.practiceAnswer);render();return;}
+ if("nextPractice" in d&&practice){practice.index++;if(practice.index>=practice.items.length){let score=pct(practice.answers.filter((a,j)=>a===practice.items[j].a).length,practice.items.length);state.best[practice.id]=Math.max(state.best[practice.id]||0,score);save();}render();return;}
+ if("startMock" in d){if(confirm("Start the two-hour mock now? The timer will continue even if you leave this page."))startMock();return;}
+ if("resume" in d){go("exam");return;}
+ if(!state.mock)return;const m=state.mock;
+ if("examAnswer" in d){m.answers[m.index]=Number(d.examAnswer);save();render();return;}
+ if("clearAnswer" in d){m.answers[m.index]=null;save();render();return;}
+ if("examIndex" in d){m.index=Math.max(0,Math.min(m.items.length-1,Number(d.examIndex)));save();render();return;}
+ if("flag" in d){m.flags[m.index]=!m.flags[m.index];save();render();return;}
+ if("submitMock" in d){const n=m.answers.filter(a=>a===null).length;if(confirm("Submit this mock? "+n+" unanswered question(s) will count as incorrect."))submitMock();}
+});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")$("#nav").classList.remove("open");});
+if(state.mock&&state.mock.end<=Date.now()){submitMock();}else{render();}
+timerId=setInterval(tick,1000);
+</script>
+</body>
+</html>
